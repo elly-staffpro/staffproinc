@@ -1,0 +1,3 @@
+# Keep client documents out of search engines. Links still work for anyone who has them.
+/assets/docs/*
+  X-Robots-Tag: noindex, nofollow
