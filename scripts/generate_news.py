@@ -1130,6 +1130,7 @@ def render_footer(p):
     <div class="footer-bottom">
       <span>&copy; {datetime.now().year} StaffPro Inc. All rights reserved.</span>
       <span>167 Lawrence Avenue &middot; Inwood, NY 11096</span>
+      <span><a href="{p}privacy.html" class="footer-legal-link">Privacy Policy</a> &middot; <a href="{p}sms-terms.html" class="footer-legal-link">Text Message Terms</a></span>
     </div>
   </div>
 </footer>"""
@@ -1236,6 +1237,8 @@ SITEMAP_STATIC = [
     ("",               "monthly", "1.0"),
     ("services.html",  "monthly", "0.9"),
     ("about.html",     "yearly",  "0.7"),
+    ("privacy.html",   "yearly",  "0.3"),
+    ("sms-terms.html", "yearly",  "0.3"),
     ("resources.html", "monthly", "0.7"),
     ("employee-resources.html", "monthly", "0.7"),
     ("news.html",      "monthly", "0.8"),
