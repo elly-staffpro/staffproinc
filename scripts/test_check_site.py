@@ -154,6 +154,14 @@ CASES = [
                      lambda t: t.replace("0123456789abcdef0123456789abcdef",
                                          "ffffffffffffffffffffffffffffffff", 1)))),
 
+    ("a news page loses its Text Message Terms footer link", "legal-links",
+     lambda s: edit(s / "news" / "2026-10.html",
+                    lambda t: t.replace('class="footer-legal-link">Text Message Terms',
+                                        'class="footer-link-x">Text Message Terms', 1))),
+
+    ("the Privacy Policy page is deleted", "legal-links",
+     lambda s: (s / "privacy.html").unlink()),
+
     ("NewsAPI error path leaks the API key", "newsletter",
      lambda s: edit(s / "scripts" / "generate_news.py",
                     lambda t: t.replace(

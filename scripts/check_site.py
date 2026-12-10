@@ -463,6 +463,25 @@ def check_analytics():
              "without analytics")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# 10. Every page links the Privacy Policy and Text Message Terms
+#     Twilio (texting approval) checks that these are reachable from the site.
+# ─────────────────────────────────────────────────────────────────────────────
+
+LEGAL_PAGES = ("privacy.html", "sms-terms.html")
+
+def check_legal_links():
+    for page in ALL_PAGES:
+        if Path(page).name in STANDALONE_PAGES:
+            continue
+        hrefs = {Path(h).name for h, _ in _links_in(read(page), "footer-legal-link", page)}
+        for target in LEGAL_PAGES:
+            if not (ROOT / target).exists():
+                fail("legal-links", target, "page is missing")
+            elif target not in hrefs:
+                fail("legal-links", page, f"footer has no link to {target}")
+
+
 CHECKS = [
     ("content visible without JS", check_js_resilience),
     ("forms degrade + validate", check_forms),
@@ -473,6 +492,7 @@ CHECKS = [
     ("newsletter integrity", check_newsletter_integrity),
     ("news bot needs review", check_news_workflow),
     ("analytics beacon consistent", check_analytics),
+    ("privacy + text terms linked", check_legal_links),
 ]
 
 
