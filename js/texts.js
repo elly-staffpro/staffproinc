@@ -52,7 +52,6 @@
   // Local pages use Cloudflare's always-pass TEST key.
   var TURNSTILE_SITE_KEY = LOCAL ? '1x00000000000000000000AA' : 'REPLACE_WITH_TURNSTILE_SITE_KEY';
 
-  var CONSENT_VERSION = '2026-12-10';
   var HELP_PHONE = '718-471-1122';
   var RESEND_AFTER_S = 60;
 
@@ -305,6 +304,13 @@
     };
   }
 
+  // The version of the consent block on this page, the one the person read. Read from the page (never a copy in this
+  // file), so a cached script can't send a version for wording the person didn't see.
+  function consentVersion() {
+    var box = document.querySelector('[data-consent-version]');
+    return box ? String(box.getAttribute('data-consent-version') || '') : '';
+  }
+
   function setBusy(on, btn, idleKey, busyKey) {
     busy = on;
     btn.disabled = on || (broken && btn !== $('tx-verify'));
@@ -327,7 +333,7 @@
       if (!tok) { setBusy(false, btn, isResend ? 'resend' : 'agree'); showError(broken ? 'errWidget' : 'errCheck', null, box); return null; }
       return post('/api/texts/start', {
         firstName: v.firstName, lastName: v.lastName, mobile: v.mobile, employer: v.employer,
-        language: lang, consentVersion: CONSENT_VERSION,
+        language: lang, consentVersion: consentVersion(),
         turnstileToken: tok, trap: $('tx-trap').value, elapsedMs: Date.now() - shownAt
       }).then(function (r) {
         freshenToken();
