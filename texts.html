@@ -93,6 +93,9 @@
 
       <div class="tx-card">
 
+        <!-- Cloudflare Turnstile bot check (invisible unless it needs a click). Above the buttons so a challenge is seen before tapping. -->
+        <div id="tx-turnstile"></div>
+
         <!-- Step 1: who you are -->
         <form id="tx-form" novalidate autocomplete="on">
           <div class="form-grid-2">
@@ -118,7 +121,7 @@
           <!-- Trap field: people never see it, bots fill it in. -->
           <div class="tx-trap" aria-hidden="true">
             <label for="tx-trap">Leave this box empty</label>
-            <input id="tx-trap" name="website" type="text" tabindex="-1" autocomplete="off" />
+            <input id="tx-trap" name="tx_hp_field" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
           </div>
 
           <!-- The consent wording. Each language's text must equal the server's copy (parity test). -->
@@ -129,8 +132,8 @@
             <p class="tx-consent-links"><a href="sms-terms.html" target="_blank" rel="noopener" data-i18n="terms">Text Message Terms</a> &middot; <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy Policy</a></p>
           </div>
 
-          <button type="submit" class="btn btn-primary form-submit" id="tx-submit" data-i18n="agree">I agree, text me a code</button>
-          <p class="tx-error" id="tx-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary form-submit" id="tx-submit" data-i18n="agree" disabled>I agree, text me a code</button>
+          <p class="tx-error" id="tx-error" role="alert"></p>
         </form>
 
         <!-- Step 2: the code -->
@@ -141,8 +144,8 @@
             <label class="form-label" for="tx-code" data-i18n="code">6-digit code</label>
             <input class="form-input tx-code" id="tx-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required />
           </div>
-          <button type="submit" class="btn btn-primary form-submit" id="tx-verify" data-i18n="confirm">Confirm</button>
-          <p class="tx-error" id="tx-error2" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary form-submit" id="tx-verify" data-i18n="confirm" disabled>Confirm</button>
+          <p class="tx-error" id="tx-error2" role="alert"></p>
           <div class="tx-links">
             <button type="button" class="tx-link" id="tx-resend" data-i18n="resend">Send a new code</button>
             <span class="tx-wait" id="tx-resend-wait" hidden></span>
@@ -158,8 +161,6 @@
           <p class="tx-done-start" id="tx-done-start" data-i18n="doneStart" hidden>One more step: reply START to any earlier text from StaffPro so our messages can reach you.</p>
         </div>
 
-        <!-- Cloudflare Turnstile bot check (invisible unless it needs a click) -->
-        <div id="tx-turnstile"></div>
       </div>
 
     </div>

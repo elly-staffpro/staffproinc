@@ -9,6 +9,41 @@
 (function () {
   'use strict';
 
+  /* ---- Token gate: Turnstile tokens are single-use. Kept free of page code so node can test it. ---- */
+  function makeTokenGate(waitMs, setT, clearT) {
+    var token = null, waiters = [];
+    return {
+      // A token now if one is held, else wait up to waitMs. A timed-out waiter is removed, so it can never swallow a later token.
+      take: function () {
+        if (token) { var t0 = token; token = null; return Promise.resolve(t0); }
+        return new Promise(function (resolve) {
+          var w = { resolve: resolve, timer: null };
+          w.timer = setT(function () {
+            var i = waiters.indexOf(w); if (i >= 0) waiters.splice(i, 1);
+            resolve(null);
+          }, waitMs);
+          waiters.push(w);
+        });
+      },
+      give: function (tok) {
+        var w = waiters.shift();
+        if (w) { clearT(w.timer); w.resolve(tok); } else token = tok;
+      },
+      drop: function () { token = null; },
+      failAll: function () {
+        token = null;
+        var ws = waiters; waiters = [];
+        for (var i = 0; i < ws.length; i++) { clearT(ws[i].timer); ws[i].resolve(null); }
+      },
+      waiting: function () { return waiters.length; },
+      holding: function () { return token !== null; }
+    };
+  }
+  if (typeof document === 'undefined') {
+    if (typeof module !== 'undefined' && module.exports) module.exports = { makeTokenGate: makeTokenGate };
+    return;
+  }
+
   /* ---- Settings: the two lines to change later ---- */
   var LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   // Where the sign-up endpoints live. Re-point to training.staffproinc.com when that exists.
@@ -47,7 +82,7 @@
       errRefused: 'We can\u2019t send a code right now. Please try again later, or call ' + HELP_PHONE + '.',
       errPaused: 'Sign-up is paused right now. Please try again later or call ' + HELP_PHONE + '.',
       errDown: 'Something went wrong on our end. Please try again later or call ' + HELP_PHONE + '.',
-      errCheck: 'The security check did not finish. Please wait a moment and tap the button again.',
+      errCheck: 'The security check did not finish. Please wait a moment and tap the button again, or call ' + HELP_PHONE + '.',
       errCode: 'Please enter the 6-digit code.',
       errWrong: 'That code is not right. Please try again. Tries left: {n}.',
       errExpired: 'That code has expired. Please start over.'
@@ -76,7 +111,7 @@
       errRefused: 'No podemos enviar un c\u00f3digo ahora. Intente m\u00e1s tarde, o llame al ' + HELP_PHONE + '.',
       errPaused: 'El registro est\u00e1 en pausa por ahora. Intente m\u00e1s tarde o llame al ' + HELP_PHONE + '.',
       errDown: 'Algo sali\u00f3 mal de nuestra parte. Intente m\u00e1s tarde o llame al ' + HELP_PHONE + '.',
-      errCheck: 'La verificaci\u00f3n de seguridad no termin\u00f3. Espere un momento y toque el bot\u00f3n otra vez.',
+      errCheck: 'La verificaci\u00f3n de seguridad no termin\u00f3. Espere un momento y toque el bot\u00f3n otra vez, o llame al ' + HELP_PHONE + '.',
       errCode: 'Por favor, escriba el c\xf3digo de 6 d\xedgitos.',
       errWrong: 'Ese c\u00f3digo no es correcto. Intente otra vez. Intentos restantes: {n}.',
       errExpired: 'Ese c\u00f3digo venci\u00f3. Por favor, empiece de nuevo.'
@@ -105,7 +140,7 @@
       errRefused: '\u0421\u0435\u0439\u0447\u0430\u0441 \u043c\u044b \u043d\u0435 \u043c\u043e\u0436\u0435\u043c \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043a\u043e\u0434. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u043f\u043e\u0437\u0436\u0435 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errPaused: '\u041f\u043e\u0434\u043f\u0438\u0441\u043a\u0430 \u0441\u0435\u0439\u0447\u0430\u0441 \u043f\u0440\u0438\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u043f\u043e\u0437\u0436\u0435 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errDown: '\u0423 \u043d\u0430\u0441 \u0447\u0442\u043e-\u0442\u043e \u043f\u043e\u0448\u043b\u043e \u043d\u0435 \u0442\u0430\u043a. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u043f\u043e\u0437\u0436\u0435 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
-      errCheck: '\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043b\u0430\u0441\u044c. \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0443 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u0435\u0449\u0451 \u0440\u0430\u0437.',
+      errCheck: '\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043b\u0430\u0441\u044c. \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0443 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errCode: '\u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0432\u0432\u0435\u0434\u0438\u0442\u0435 6-\u0437\u043d\u0430\u0447\u043d\u044b\u0439 \u043a\u043e\u0434.',
       errWrong: '\u041a\u043e\u0434 \u043d\u0435\u0432\u0435\u0440\u043d\u044b\u0439. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437. \u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u043f\u044b\u0442\u043e\u043a: {n}.',
       errExpired: '\u0421\u0440\u043e\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u043a\u043e\u0434\u0430 \u0438\u0441\u0442\u0451\u043a. \u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u0437\u0430\u043d\u043e\u0432\u043e.'
@@ -135,7 +170,7 @@
     lang = l;
     document.documentElement.lang = l;
     var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-busy') || nodes[i].getAttribute('data-i18n'));   // a busy button keeps its busy label
     var consent = document.querySelectorAll('[data-consent]');
     for (var j = 0; j < consent.length; j++) consent[j].hidden = consent[j].getAttribute('data-consent') !== l;
     var btns = document.querySelectorAll('.tx-lang-btn');
@@ -143,8 +178,6 @@
     $('tx-lang-group').setAttribute('aria-label', t('lang'));
     $('tx-mobile').setAttribute('placeholder', '(555) 555-5555');
     $('tx-intro').textContent = masked ? t('codeIntro', { n: masked }) : '';
-    if (!$('tx-submit').disabled) $('tx-submit').textContent = t('agree');
-    if (!$('tx-verify').disabled) $('tx-verify').textContent = t('confirm');
     updateResend();
     if (lastError) showError(lastError, lastErrorVars, lastErrorBox);   // keep a showing message in the new language
   }
@@ -155,14 +188,35 @@
   }
 
   /* ---- Errors ---- */
+  // The alert regions are always in the page; clearing then setting the text on the next tick makes a repeated message announce again.
+  var errTimer = null;
+  var FIELD_FOR = { errNumber: 'tx-mobile', errNotMobile: 'tx-mobile', errCode: 'tx-code', errWrong: 'tx-code' };
+  function clearFieldMarks() {
+    var m = $('tx-mobile'), c = $('tx-code');
+    m.removeAttribute('aria-invalid'); m.setAttribute('aria-describedby', 'tx-mobile-hint');
+    c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby');
+  }
   function showError(key, vars, box) {
     box = box || errBox;
     lastError = key; lastErrorVars = vars || null; lastErrorBox = box;
-    errBox.hidden = true; errBox2.hidden = true;
-    box.textContent = t(key, vars);
-    box.hidden = false;
+    if (errTimer) clearTimeout(errTimer);
+    errBox.textContent = ''; errBox2.textContent = '';
+    clearFieldMarks();
+    var fid = FIELD_FOR[key];
+    if (fid) {
+      var f = $(fid);
+      f.setAttribute('aria-invalid', 'true');
+      f.setAttribute('aria-describedby', (fid === 'tx-mobile' ? 'tx-mobile-hint ' : '') + box.id);
+    }
+    var msg = t(key, vars);
+    errTimer = setTimeout(function () { errTimer = null; box.textContent = msg; }, 50);
   }
-  function clearError() { lastError = null; errBox.hidden = true; errBox2.hidden = true; }
+  function clearError() {
+    lastError = null;
+    if (errTimer) { clearTimeout(errTimer); errTimer = null; }
+    errBox.textContent = ''; errBox2.textContent = '';
+    clearFieldMarks();
+  }
   // Every refusal (try-later, anything we do not know) shows the same plain message.
   function errorKeyFor(code) {
     if (code === 'not-mobile') return 'errNotMobile';
@@ -173,40 +227,45 @@
   }
 
   /* ---- Turnstile (explicit render, action texts_signup) ---- */
-  var widgetId = null, token = null, tokenWaiters = [];
-  function onToken(tok) {
-    token = tok;
-    var w = tokenWaiters; tokenWaiters = [];
-    for (var i = 0; i < w.length; i++) w[i](tok);
+  var gate = makeTokenGate(12000, function (f, ms) { return setTimeout(f, ms); }, function (id) { clearTimeout(id); });
+  var widgetId = null, broken = false, loadTimer = null;
+  // The check cannot work (placeholder key, blocked script, widget error): say so with the phone number and stop offering the button.
+  function failWidget() {
+    if (broken) return;
+    broken = true;
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+    gate.failAll();
+    if (!busy) { $('tx-submit').disabled = true; $('tx-resend').disabled = true; }
+    showError('errDown', null, form1.hidden ? errBox2 : errBox);
   }
   function renderWidget() {
-    if (widgetId !== null || !window.turnstile) return;
-    widgetId = window.turnstile.render('#tx-turnstile', {
-      sitekey: TURNSTILE_SITE_KEY,
-      action: 'texts_signup',
-      appearance: 'interaction-only',
-      callback: onToken,
-      'expired-callback': function () { token = null; },
-      'error-callback': function () { token = null; }
-    });
+    if (widgetId !== null || broken || !window.turnstile) return;
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+    try {
+      widgetId = window.turnstile.render('#tx-turnstile', {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'texts_signup',
+        appearance: 'interaction-only',
+        callback: function (tok) { gate.give(tok); },
+        'expired-callback': function () { gate.drop(); },
+        'error-callback': function () { gate.drop(); failWidget(); }
+      });
+    } catch (e) { failWidget(); }
   }
   window.__txTurnstileReady = function () { renderWidget(); };
   function loadTurnstile() {
+    if (String(TURNSTILE_SITE_KEY).indexOf('REPLACE_') === 0) { failWidget(); return; }
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__txTurnstileReady';
     s.async = true; s.defer = true;
+    s.onerror = failWidget;
     document.head.appendChild(s);
+    loadTimer = setTimeout(function () { loadTimer = null; if (!window.turnstile) failWidget(); }, 10000);
   }
-  // A token, now if we have a fresh one, else wait a little for the check to finish. Tokens are single-use.
-  function takeToken() {
-    if (token) { var t0 = token; token = null; return Promise.resolve(t0); }
-    return new Promise(function (resolve) {
-      var timer = setTimeout(function () { resolve(null); }, 12000);
-      tokenWaiters.push(function (tok) { clearTimeout(timer); token = null; resolve(tok); });
-    });
-  }
+  // Only after a request has used the token (or the widget failed) is the widget reset. A wait that timed out leaves it alone,
+  // so a challenge the person is still solving is not thrown away.
   function freshenToken() {
-    token = null;
+    gate.drop();
     if (window.turnstile && widgetId !== null) { try { window.turnstile.reset(widgetId); } catch (e) { /* the next try will say so */ } }
   }
 
@@ -233,7 +292,8 @@
 
   function setBusy(on, btn, idleKey, busyKey) {
     busy = on;
-    btn.disabled = on;
+    btn.disabled = on || (broken && btn !== $('tx-verify'));
+    if (on) btn.setAttribute('data-busy', busyKey); else btn.removeAttribute('data-busy');
     btn.textContent = t(on ? busyKey : idleKey);
   }
 
@@ -248,8 +308,8 @@
     if (!(d.length === 10 || (d.length === 11 && d[0] === '1'))) { showError('errNumber', null, errBox); showStep(1); return; }
     var btn = isResend ? $('tx-resend') : $('tx-submit');
     setBusy(true, btn, isResend ? 'resend' : 'agree', 'sending');
-    takeToken().then(function (tok) {
-      if (!tok) { setBusy(false, btn, isResend ? 'resend' : 'agree'); showError('errCheck', null, box); freshenToken(); return null; }
+    gate.take().then(function (tok) {
+      if (!tok) { setBusy(false, btn, isResend ? 'resend' : 'agree'); showError(broken ? 'errDown' : 'errCheck', null, box); return null; }
       return post('/api/texts/start', {
         firstName: v.firstName, lastName: v.lastName, mobile: v.mobile, employer: v.employer,
         language: lang, consentVersion: CONSENT_VERSION,
@@ -302,14 +362,17 @@
     form1.hidden = n !== 1;
     form2.hidden = n !== 2;
     done.hidden = true;
+    $('tx-lang-group').hidden = n !== 1;   // the language is locked once a code is sent, so the stored wording is the one the person saw
     if (n === 1) stopResendTimer();
     $('tx-intro').textContent = masked ? t('codeIntro', { n: masked }) : '';
+    if (broken && !lastError) showError('errDown', null, n === 2 ? errBox2 : errBox);
   }
 
   function showDone(startNeeded) {
     clearError();
     stopResendTimer();
     form1.hidden = true; form2.hidden = true; done.hidden = false;
+    $('tx-lang-group').hidden = true;
     $('tx-done-start').hidden = !startNeeded;
     done.focus();
   }
@@ -332,7 +395,7 @@
       btn.disabled = true; btn.textContent = t('resend');
       wait.hidden = false; wait.textContent = t('resendWait', { s: resendLeft });
     } else {
-      if (!busy) { btn.disabled = false; btn.textContent = t('resend'); }
+      if (!busy) { btn.disabled = broken; btn.textContent = t('resend'); }
       wait.hidden = true;
     }
   }
@@ -353,6 +416,7 @@
     shownAt = Date.now();
     setLang(detectLang());
     showStep(1);
+    $('tx-submit').disabled = false; $('tx-verify').disabled = false;   // shipped disabled so a tap before this script runs cannot send a native GET
     loadTurnstile();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
