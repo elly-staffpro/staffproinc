@@ -82,6 +82,7 @@
       errRefused: 'We can\u2019t send a code right now. Please try again later, or call ' + HELP_PHONE + '.',
       errPaused: 'Sign-up is paused right now. Please try again later or call ' + HELP_PHONE + '.',
       errDown: 'Something went wrong on our end. Please try again later or call ' + HELP_PHONE + '.',
+      errWidget: 'The security check didn\u2019t load. Please reload this page and try again, or call ' + HELP_PHONE + '.',
       errCheck: 'The security check did not finish. Please wait a moment and tap the button again, or call ' + HELP_PHONE + '.',
       errCode: 'Please enter the 6-digit code.',
       errWrong: 'That code is not right. Please try again. Tries left: {n}.',
@@ -111,6 +112,7 @@
       errRefused: 'No podemos enviar un c\u00f3digo ahora. Intente m\u00e1s tarde, o llame al ' + HELP_PHONE + '.',
       errPaused: 'El registro est\u00e1 en pausa por ahora. Intente m\u00e1s tarde o llame al ' + HELP_PHONE + '.',
       errDown: 'Algo sali\u00f3 mal de nuestra parte. Intente m\u00e1s tarde o llame al ' + HELP_PHONE + '.',
+      errWidget: 'La verificaci\u00f3n de seguridad no carg\u00f3. Recargue esta p\u00e1gina e intente otra vez, o llame al ' + HELP_PHONE + '.',
       errCheck: 'La verificaci\u00f3n de seguridad no termin\u00f3. Espere un momento y toque el bot\u00f3n otra vez, o llame al ' + HELP_PHONE + '.',
       errCode: 'Por favor, escriba el c\xf3digo de 6 d\xedgitos.',
       errWrong: 'Ese c\u00f3digo no es correcto. Intente otra vez. Intentos restantes: {n}.',
@@ -140,6 +142,7 @@
       errRefused: '\u0421\u0435\u0439\u0447\u0430\u0441 \u043c\u044b \u043d\u0435 \u043c\u043e\u0436\u0435\u043c \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043a\u043e\u0434. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u043f\u043e\u0437\u0436\u0435 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errPaused: '\u041f\u043e\u0434\u043f\u0438\u0441\u043a\u0430 \u0441\u0435\u0439\u0447\u0430\u0441 \u043f\u0440\u0438\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u043f\u043e\u0437\u0436\u0435 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errDown: '\u0423 \u043d\u0430\u0441 \u0447\u0442\u043e-\u0442\u043e \u043f\u043e\u0448\u043b\u043e \u043d\u0435 \u0442\u0430\u043a. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u043f\u043e\u0437\u0436\u0435 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
+      errWidget: '\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u043b\u0430\u0441\u044c. \u041f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443 \u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errCheck: '\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043b\u0430\u0441\u044c. \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0443 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0438\u043b\u0438 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u0435 \u043f\u043e \u043d\u043e\u043c\u0435\u0440\u0443 ' + HELP_PHONE + '.',
       errCode: '\u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0432\u0432\u0435\u0434\u0438\u0442\u0435 6-\u0437\u043d\u0430\u0447\u043d\u044b\u0439 \u043a\u043e\u0434.',
       errWrong: '\u041a\u043e\u0434 \u043d\u0435\u0432\u0435\u0440\u043d\u044b\u0439. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437. \u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u043f\u044b\u0442\u043e\u043a: {n}.',
@@ -228,7 +231,7 @@
 
   /* ---- Turnstile (explicit render, action texts_signup) ---- */
   var gate = makeTokenGate(12000, function (f, ms) { return setTimeout(f, ms); }, function (id) { clearTimeout(id); });
-  var widgetId = null, broken = false, loadTimer = null;
+  var widgetId = null, broken = false, permanent = false, widgetErrors = 0, loadTimer = null;
   // The check cannot work (placeholder key, blocked script, widget error): say so with the phone number and stop offering the button.
   function failWidget() {
     if (broken) return;
@@ -236,7 +239,14 @@
     if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
     gate.failAll();
     if (!busy) { $('tx-submit').disabled = true; $('tx-resend').disabled = true; }
-    showError('errDown', null, form1.hidden ? errBox2 : errBox);
+    showError('errWidget', null, form1.hidden ? errBox2 : errBox);
+  }
+  // The script arrived after the 10 s timer (slow connection): undo the failure and carry on.
+  function recoverWidget() {
+    if (!broken || permanent) return;
+    broken = false;
+    if (lastError === 'errWidget') clearError();
+    if (!busy) { $('tx-submit').disabled = false; updateResend(); }
   }
   function renderWidget() {
     if (widgetId !== null || broken || !window.turnstile) return;
@@ -246,15 +256,20 @@
         sitekey: TURNSTILE_SITE_KEY,
         action: 'texts_signup',
         appearance: 'interaction-only',
-        callback: function (tok) { gate.give(tok); },
+        callback: function (tok) { widgetErrors = 0; gate.give(tok); },
         'expired-callback': function () { gate.drop(); },
-        'error-callback': function () { gate.drop(); failWidget(); }
+        'error-callback': function () {
+          gate.drop();
+          // One error gets one reset; a second one in a row means the check really cannot run.
+          if (widgetErrors++ === 0) { try { window.turnstile.reset(widgetId); return; } catch (e) { /* fall through */ } }
+          failWidget();
+        }
       });
     } catch (e) { failWidget(); }
   }
-  window.__txTurnstileReady = function () { renderWidget(); };
+  window.__txTurnstileReady = function () { recoverWidget(); renderWidget(); };
   function loadTurnstile() {
-    if (String(TURNSTILE_SITE_KEY).indexOf('REPLACE_') === 0) { failWidget(); return; }
+    if (String(TURNSTILE_SITE_KEY).indexOf('REPLACE_') === 0) { permanent = true; failWidget(); return; }
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__txTurnstileReady';
     s.async = true; s.defer = true;
@@ -309,7 +324,7 @@
     var btn = isResend ? $('tx-resend') : $('tx-submit');
     setBusy(true, btn, isResend ? 'resend' : 'agree', 'sending');
     gate.take().then(function (tok) {
-      if (!tok) { setBusy(false, btn, isResend ? 'resend' : 'agree'); showError(broken ? 'errDown' : 'errCheck', null, box); return null; }
+      if (!tok) { setBusy(false, btn, isResend ? 'resend' : 'agree'); showError(broken ? 'errWidget' : 'errCheck', null, box); return null; }
       return post('/api/texts/start', {
         firstName: v.firstName, lastName: v.lastName, mobile: v.mobile, employer: v.employer,
         language: lang, consentVersion: CONSENT_VERSION,
@@ -365,7 +380,7 @@
     $('tx-lang-group').hidden = n !== 1;   // the language is locked once a code is sent, so the stored wording is the one the person saw
     if (n === 1) stopResendTimer();
     $('tx-intro').textContent = masked ? t('codeIntro', { n: masked }) : '';
-    if (broken && !lastError) showError('errDown', null, n === 2 ? errBox2 : errBox);
+    if (broken && !lastError) showError('errWidget', null, n === 2 ? errBox2 : errBox);
   }
 
   function showDone(startNeeded) {
