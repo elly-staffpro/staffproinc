@@ -331,11 +331,14 @@
     setBusy(true, btn, isResend ? 'resend' : 'agree', 'sending');
     gate.take().then(function (tok) {
       if (!tok) { setBusy(false, btn, isResend ? 'resend' : 'agree'); showError(broken ? 'errWidget' : 'errCheck', null, box); return null; }
-      return post('/api/texts/start', {
+      var req = {
         firstName: v.firstName, lastName: v.lastName, mobile: v.mobile, employer: v.employer,
         language: lang, consentVersion: consentVersion(),
         turnstileToken: tok, trap: $('tx-trap').value, elapsedMs: Date.now() - shownAt
-      }).then(function (r) {
+      };
+      // "Send a new code" names the sign-up it belongs to, so the server keeps that one (no new sign-up).
+      if (isResend && signupId) req.signupId = signupId;
+      return post('/api/texts/start', req).then(function (r) {
         freshenToken();
         setBusy(false, btn, isResend ? 'resend' : 'agree');
         var d2 = r.data;
