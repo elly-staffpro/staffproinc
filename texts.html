@@ -28,6 +28,10 @@
       }, 2500);
     })();
   </script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "c0b373a9584b47a58428c3ec5453366a"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 
@@ -97,7 +101,7 @@
         <div id="tx-turnstile"></div>
 
         <!-- Step 1: who you are -->
-        <form id="tx-form" novalidate autocomplete="on">
+        <form id="tx-form" action="https://staffpro-training.elly-78b.workers.dev/api/texts/start" method="post" autocomplete="on">
           <div class="form-grid-2">
             <div class="form-group">
               <label class="form-label" for="tx-first" data-i18n="firstName">First name</label>
@@ -137,7 +141,7 @@
         </form>
 
         <!-- Step 2: the code -->
-        <form id="tx-code-form" novalidate hidden>
+        <form id="tx-code-form" action="https://staffpro-training.elly-78b.workers.dev/api/texts/confirm" method="post" hidden>
           <h2 class="tx-step-title" data-i18n="codeTitle">Enter your code</h2>
           <p class="tx-intro" id="tx-intro"></p>
           <div class="form-group">
