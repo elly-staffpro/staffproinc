@@ -1847,3 +1847,44 @@ a.hero-service-item { color: inherit; text-decoration: none; }
 /* Homepage questions: link through to the full list */
 .faq-more { text-align: center; margin-top: var(--sp-6); font-size: var(--text-sm); font-weight: 600; }
 .faq-more a { color: var(--color-primary); }
+
+/* ------------------------------------------------
+   TEXT SIGN-UP PAGE (/texts)
+   ------------------------------------------------ */
+.tx-wrap { max-width: 560px; margin-inline: auto; }
+.tx-lang { display: flex; gap: var(--sp-2); justify-content: center; margin-bottom: var(--sp-5); flex-wrap: wrap; }
+.tx-lang-btn {
+  font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  min-height: 44px; padding: 0.5rem 1.1rem;
+  color: var(--color-text); background: var(--white);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-full);
+}
+.tx-lang-btn[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--white); }
+.tx-lang-btn:focus-visible, .tx-link:focus-visible { outline: 3px solid rgba(37, 64, 200, 0.35); outline-offset: 2px; }
+.tx-card { background: var(--white); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: var(--sp-8); }
+.tx-card .form-grid-2 { gap: 0 var(--sp-5); }
+.tx-card .form-group, .tx-card .form-group:last-child { margin-bottom: var(--sp-5); }
+.tx-hint { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--sp-2); }
+/* The trap field: off-screen (not display:none, so bots still fill it). */
+.tx-trap { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.tx-consent-box { margin: var(--sp-5) 0 var(--sp-4); padding: var(--sp-4); background: var(--color-bg-light); border-radius: var(--radius); }
+.tx-consent { font-size: var(--text-sm); line-height: 1.6; color: var(--color-text); }
+.tx-consent-links { font-size: var(--text-sm); margin-top: var(--sp-3); }
+.tx-consent-links a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.tx-error { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); font-size: var(--text-sm); line-height: 1.5; color: #991B1B; background: #FEF2F2; border: 1.5px solid #FCA5A5; border-radius: var(--radius); }
+.tx-error[hidden] { display: none; }
+.tx-step-title { font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--sp-2); }
+.tx-intro { color: var(--color-text-secondary); margin-bottom: var(--sp-5); }
+.tx-code { font-size: 1.5rem; letter-spacing: 0.35em; text-align: center; }
+.tx-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin-top: var(--sp-5); }
+.tx-link { font: inherit; font-size: var(--text-sm); font-weight: 600; background: none; border: 0; padding: 0.5rem 0; min-height: 44px; color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.tx-link:disabled { color: var(--color-text-muted); cursor: not-allowed; text-decoration: none; }
+.tx-wait { font-size: var(--text-xs); color: var(--color-text-muted); }
+.tx-done { text-align: center; padding: var(--sp-4) 0; }
+.tx-done:focus { outline: none; }
+.tx-done[hidden], #tx-form[hidden], #tx-code-form[hidden], .tx-wait[hidden], .tx-done-start[hidden] { display: none; }
+.tx-done-text { color: var(--color-text-secondary); }
+.tx-done-start { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); font-weight: 600; background: var(--color-primary-light); border-radius: var(--radius); }
+@media (max-width: 480px) {
+  .tx-card { padding: var(--sp-5); }
+}
